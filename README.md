@@ -17,11 +17,12 @@
 
 ## 快速启动
 
-以下命令适用于 Windows PowerShell。准备 Git、Python 3.11 和 Node.js 22 或 24。本地模式使用 SQLite 和文件系统，无需 Docker。
+以下命令适用于 Windows PowerShell。准备 Git（含 Git LFS）、Python 3.11 和 Node.js 22 或 24。本地模式使用 SQLite 和文件系统，无需 Docker。
 
 ### 1. 安装依赖并创建配置
 
 ```powershell
+git lfs install
 git clone https://github.com/AaronWang-code/PcbDefectDetection.git
 cd PcbDefectDetection
 Copy-Item .\backend\.env.example .\backend\.env
@@ -63,7 +64,7 @@ KNOWLEDGE_USE_EMBEDDINGS=false
 
 停止服务时运行 `.\stop-local.ps1`。如果再次启动时提示端口已占用，先检查 Web 页面是否已经可以访问。需要重启项目时，先停止再启动。启动日志位于 `backend/tmp/`。
 
-完成以上步骤即可启动 Web 服务。使用「智能助手」需要配置下文的模型 API，运行图片检测需要另行准备 RT-DETR 源码、权重和推理依赖。
+完成以上步骤即可启动 Web 服务。使用「智能助手」需要配置下文的模型 API，运行图片检测需要按下文安装 RT-DETR 推理依赖。
 
 ## 智能助手与模型 API
 
@@ -102,13 +103,14 @@ KNOWLEDGE_USE_EMBEDDINGS=false
 
 项目使用引入 AKConv 的改进版 RT-DETR 进行 PCB 缺陷目标检测。后端在独立 Python 进程中加载项目定制的 `ultralytics` 代码和训练权重，识别缺孔、鼠咬、开路、短路、毛刺和多余铜六类缺陷。检测接口也支持切换到 YOLO11L，前提是另行提供其源码、权重和依赖。
 
-使用 RT-DETR 前，请单独准备**匹配的定制源码和训练权重**，并放到以下位置：
+仓库的 [rt-detr/](rt-detr/) 包含定制源码、训练脚本、数据集和训练权重。权重和数据集图片通过 Git LFS 下载。如果克隆时没有下载这些文件，在仓库根目录运行 `git lfs pull`。
 
 ```text
 PcbDefectDetection/
 ├── backend/
 ├── frontend/
 └── rt-detr/
+    ├── dataset/
     ├── ultralytics/
     ├── requirements.txt
     └── runs/train/rtdetr-AKConv/weights/best.pt
@@ -153,8 +155,9 @@ MODEL_RTDETR_PYTHON=.model-venv/Scripts/python.exe
 | --- | --- |
 | [backend/](backend/) | FastAPI 接口、检测任务、智能体、知识库和报告生成 |
 | [frontend/](frontend/) | Vue 3 页面与 API 客户端 |
+| [rt-detr/](rt-detr/) | RT-DETR 定制源码、数据集和权重 |
 | [test_pictures/](test_pictures/) | 检测试用图片 |
 | [start-local.ps1](start-local.ps1) / [stop-local.ps1](stop-local.ps1) | Windows 启停脚本 |
 | [backend/.env.example](backend/.env.example) | 可提交的配置模板 |
 
-实际的 API Key 和 JWT 密钥保存在本机的 `backend/.env`。Git 忽略该文件、数据库、用户上传的图片、虚拟环境和模型目录。
+实际的 API Key 和 JWT 密钥保存在本机的 `backend/.env`。Git 忽略该文件、本机数据库、用户上传的图片和虚拟环境。

@@ -21,4 +21,5 @@ _integration-backup/
 PCB_ObjectDetection/
 backend-langchain/
 yolov11/
-rt-detr/
+rt-detr/.agents/
+rt-detr/**/*.cache
