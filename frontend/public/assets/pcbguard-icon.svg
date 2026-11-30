@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
+  <title id="title">PCBGuard icon</title>
+  <desc id="desc">A shield with printed circuit board traces and a central inspection point.</desc>
+  <path
+    d="M32 5.5 53 13v16.8c0 13.2-8.2 23.5-21 28.7-12.8-5.2-21-15.5-21-28.7V13l21-7.5Z"
+    fill="#e7fbf7"
+    stroke="#0d6b65"
+    stroke-width="4"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M32 11.3 47.5 16.8v12.7c0 9.6-5.8 17.3-15.5 21.9-9.7-4.6-15.5-12.3-15.5-21.9V16.8L32 11.3Z"
+    fill="#d3f4ee"
+  />
+  <path
+    d="M32 17v30"
+    fill="none"
+    stroke="#0d6b65"
+    stroke-width="3"
+    stroke-linecap="round"
+  />
+  <path
+    d="M32 25H21m11 14H21m11-7h13"
+    fill="none"
+    stroke="#0d6b65"
+    stroke-width="3"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M25 25v-6m14 13v-7m-14 14v6m14-13h6"
+    fill="none"
+    stroke="#21a89b"
+    stroke-width="3"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <circle cx="32" cy="32" r="6.2" fill="#f7c948" stroke="#0d6b65" stroke-width="3" />
+  <circle cx="32" cy="32" r="2.1" fill="#0d6b65" />
+  <circle cx="21" cy="25" r="3.2" fill="#0d6b65" />
+  <circle cx="21" cy="39" r="3.2" fill="#0d6b65" />
+  <circle cx="25" cy="19" r="3.2" fill="#21a89b" />
+  <circle cx="25" cy="45" r="3.2" fill="#21a89b" />
+  <circle cx="39" cy="25" r="3.2" fill="#21a89b" />
+  <circle cx="45" cy="32" r="3.2" fill="#0d6b65" />
+</svg>

@@ -1,0 +1,4 @@
+interface:
+  display_name: "PCB Inspection Report"
+  short_description: "Generate PDF reports from historical PCB inspection results"
+  default_prompt: "Use $generate-pcb-report to create a downloadable PDF from historical PCB inspections."

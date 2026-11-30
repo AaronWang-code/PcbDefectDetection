@@ -1,0 +1,10 @@
+FROM python:3.10-slim
+WORKDIR /app
+RUN apt-get update && apt-get install -y --no-install-recommends libgl1 libglib2.0-0 curl && rm -rf /var/lib/apt/lists/* && pip install --no-cache-dir uv
+COPY backend/pyproject.toml backend/uv.lock /app/
+COPY yolov11 /yolov11
+COPY rt-detr /rt-detr
+RUN uv sync --frozen --no-dev --no-install-project
+COPY backend /app
+ENV PATH="/app/.venv/bin:${PATH}"
+CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8888"]

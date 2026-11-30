@@ -1,0 +1,4 @@
+interface:
+  display_name: "PCB Knowledge Q&A"
+  short_description: "Retrieve PCB knowledge and answer with cited source files"
+  default_prompt: "Use $answer-pcb-questions to answer this PCB question from the local knowledge base."

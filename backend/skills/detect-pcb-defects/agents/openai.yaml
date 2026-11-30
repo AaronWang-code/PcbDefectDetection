@@ -1,0 +1,4 @@
+interface:
+  display_name: "PCB Defect Detection"
+  short_description: "Run YOLO PCB detection and return structured defect findings"
+  default_prompt: "Use $detect-pcb-defects to inspect a PCB task with YOLO and summarize the verified defects."
